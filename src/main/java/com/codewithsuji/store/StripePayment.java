@@ -6,7 +6,7 @@ import org.springframework.stereotype.Service;
 
 import java.awt.*;
 
-@Service("stripe")
+//@Service("stripe")
 public class StripePayment implements PaymentService{
     @Value("${stripe.apiUrl}")
     private String apiUrl;
