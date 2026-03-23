@@ -13,7 +13,7 @@ public class StoreApplication {
 //		var orderService = context.getBean(OrderService.class);
 //		orderService.placeOrder();
 //		context.close();
-	var userService = context.getBean(UserService.class);
-	    userService.registerUser(new User(1L,"suji@gmial.com","sujitha","helloworld"));
+//	var userService = context.getBean(UserService.class);
+//	    userService.registerUser(new User(1L,"suji@gmial.com","sujitha","helloworld"));
 	}
 }

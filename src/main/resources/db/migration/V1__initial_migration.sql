@@ -1,0 +1,18 @@
+CREATE TABLE addresses
+(
+    id      BIGINT AUTO_INCREMENT NOT NULL,
+    street  VARCHAR(255) NOT NULL,
+    city    VARCHAR(255) NOT NULL,
+    state   VARCHAR(255) NOT NULL,
+    zip     VARCHAR(255) NOT NULL,
+    user_id BIGINT       NOT NULL,
+    CONSTRAINT `PRIMARY` PRIMARY KEY (id)
+);
+CREATE TABLE users
+(
+    id       BIGINT AUTO_INCREMENT NOT NULL,
+    name     VARCHAR(255) NOT NULL,
+    email    VARCHAR(255) NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    CONSTRAINT `PRIMARY` PRIMARY KEY (id)
+);
