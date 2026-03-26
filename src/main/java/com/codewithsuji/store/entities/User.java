@@ -1,50 +1,78 @@
 package com.codewithsuji.store.entities;
 
 import jakarta.persistence.*;
+import lombok.*;
+import java.util.*;
+import org.springframework.boot.autoconfigure.amqp.RabbitConnectionDetails;
 
+@Builder
+@Getter
+@Setter
 @Entity
+@AllArgsConstructor
+@NoArgsConstructor
+@ToString
+@Table(name="users")
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
     private Long id;
 
-    @Column(nullable = false, name = "name")
+    @Column(name = "name")
     private String name;
-    @Column(nullable = false, name = "email")
+    @Column(name = "email")
     private String email;
-    @Column(nullable = false, name = "password")
+    @Column(name = "password")
     private String password;
 
-    public Long getId() {
-        return id;
+    @OneToMany(mappedBy = "user")
+    @Builder.Default
+    private List<Address> addresses = new ArrayList<>();
+
+
+    public void addAddress(Address address){
+        addresses.add(address);
+        address.setUser(this);
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public void removeAddress(Address address){
+        addresses.remove(address);
+        address.setUser(null);
     }
 
-    public String getName() {
-        return name;
+    public void addTag(String tagName){
+        var tag = new Tag(tagName);
+        tags.add(tag);
+        tag.getUser().add(this);
     }
 
-    public void setName(String name) {
-        this.name = name;
+    @ManyToMany
+    @JoinTable(
+            name="user_tags",
+            joinColumns = @JoinColumn(name="user_id"),
+            inverseJoinColumns = @JoinColumn( name = "tag_id")
+    )
+    @Builder.Default
+    private Set<Tag> tags = new HashSet<>();
+
+    @OneToOne(mappedBy="user")
+    private Profile profile;
+
+    @ManyToMany
+    @JoinTable(
+            name="wishlist",
+            joinColumns = @JoinColumn(name="user_id"),
+            inverseJoinColumns = @JoinColumn(name="product_id")
+    )
+    private Set<Product>favoriteProducts = new HashSet<>();
+
+    public void addFavoriteProduct(Product product) {
+        favoriteProducts.add(product);
     }
 
-    public String getEmail() {
-        return email;
-    }
 
-    public void setEmail(String email) {
-        this.email = email;
-    }
 
-    public String getPassword() {
-        return password;
-    }
 
-    public void setPassword(String password) {
-        this.password = password;
-    }
+
 }
